@@ -38,10 +38,11 @@ public static class GameBalance
     public const float SpawnInterval = 0.9f;  
     public const float SendSpawnInterval = 0.6f;
 
-    public const int KillsPerSend = 3;
+    public const int KillsPerSend = 2;
 
     public static int EnemiesInWave(int wave) => 6 + 2 * (wave - 1);
-    public static float HpMultiplier(int wave) => 1f + 0.18f * (wave - 1);
+    public const float HpGrowthPerWave = 1.25f;
+    public static float HpMultiplier(int wave) => Mathf.Pow(HpGrowthPerWave, Mathf.Max(0, wave - 1));
     public static int WaveBonus(int wave) => 20 + 5 * wave;
     public static bool IsBrute(int wave, int indexInWave) => wave >= 3 && indexInWave % 4 == 3;
 
